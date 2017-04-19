@@ -1,0 +1,3 @@
+Currently due to a bug in how JavaScript handles data aggregation if you wish to have your individual thread outputs aggregated into a final result the maximum number of threads any single function can invoke is 20, there is no limitation on thread count if you are not asking for the library to aggregate your individual thread outputs back together.
+
+Coincidentally Firefox enforces a per origin thread limit of 20, therefore on systems with greater than 20 logical cores maximum threads will be limited to 20 when using Firefox. Functions invoking greater than 20 threads will have threads pooled until execution is complete.
