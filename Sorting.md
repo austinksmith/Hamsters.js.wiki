@@ -23,7 +23,7 @@ function() {
         rtn.data.push((item * 120)/10);
       });
   }, function(output) {
-     return output;
+     invokeFunction(output);
   }, args.threads, args.aggregate, args.dataType, args.memoize, args.sort);
 }
 
