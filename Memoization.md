@@ -13,14 +13,22 @@ In order to enable caching for individual functions you must have the optional c
 
 ```js
 function() {
-  var params = {'array':[0,1,2,3,4,5,6,7,8,9]};
+  var params = {
+    array:[0,1,2,3,4,5,6,7,8,9]
+  };
+  var args = {
+    threads: 2,
+    aggregate: true,
+    dataType: 'Int32',
+    memoize: true
+  };
   hamsters.run(params, function() {
-      var arr = params.array;
-      arr.forEach(function(item) {
-        rtn.data.push((item * 120)/10);
-      });
+    var arr = params.array;
+    arr.forEach(function(item, index) {
+      rtn.data[index] = ((item * 120) / 10);
+    });
   }, function(output) {
-     return output;
-  }, 2, true, Int32, true);
+    invokeFunction(output);
+  }, args.threads, args.aggregate, args.dataType, args.memoize);
 }
 ```
