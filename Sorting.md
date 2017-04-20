@@ -21,8 +21,8 @@ function() {
   };
   hamsters.run(params, function() {
     var arr = params.array;
-    arr.forEach(function(item) {
-      rtn.data.push((item * 120)/10);
+    arr.forEach(function(item, index) {
+      rtn.data[index] = ((item * 120) / 10);
     });
   }, function(output) {
     invokeFunction(output);
