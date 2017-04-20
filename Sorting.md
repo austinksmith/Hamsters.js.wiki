@@ -9,7 +9,9 @@ Sorting introducted in version 2.7 is an optional parameter which allows for aut
 
 ```js
 function() {
-  var params = {'array':[0,1,2,3,4,5,6,7,8,9]};
+  var params = {
+   array:[0,1,2,3,4,5,6,7,8,9]
+  };
   var args = {
    threads: 2,
    aggregate: true,
