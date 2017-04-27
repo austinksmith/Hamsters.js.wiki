@@ -8,6 +8,6 @@ hamsters.debug = 'verbose';
 **>= 4.1.0**
 ```js
 hamsters.init({
- debug: 'verbose'
+  debug: 'verbose'
 });
 ```
