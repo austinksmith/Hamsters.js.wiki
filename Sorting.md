@@ -1,4 +1,4 @@
-Sorting introducted in version 2.7 is an optional parameter which allows for automatic sorting of your data contained within the`rtn.data` array.
+Sorting introducted in version [2.7](https://github.com/austinksmith/Hamsters.js/releases/tag/v2.7) is an optional parameter which allows for automatic sorting of your data contained within the`rtn.data` array.
 
  1. Numerical Sorting
     * `asc`
