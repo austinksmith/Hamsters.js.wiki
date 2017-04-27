@@ -5,8 +5,15 @@ The implementation on this has changed several times, in general verions between
 
 In order to enable memoization mode you should set `hamsters.cache` to true, like below.
 
+**<= 4.0.0**
 ```js
 hamsters.cache = true;
+```
+**>= 4.1.0**
+```js
+hamsters.init({
+ cache: false
+});
 ```
 
 In order to enable caching for individual functions you must have the optional caching parameter set to true.
