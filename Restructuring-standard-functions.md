@@ -32,7 +32,7 @@ function() {
 +       rtn.data.push((item * 120)/10);
 +     });
 +  }, function(output) {
-+   return output;
++     return output;
 +  }, 1, false);
 }
 
