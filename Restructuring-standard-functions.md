@@ -31,7 +31,7 @@ function() {
 +     arr.forEach(function(item) {
 +       rtn.data.push((item * 120)/10);
 +     });
-+ }, function(output) {
++  }, function(output) {
 +   return output;
 +  }, 1, false);
 }
