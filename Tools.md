@@ -14,6 +14,14 @@ hamsters.tools.stringifyJson(json, function(string) {
  //do something with output
 });
 ```
+You can also generate a random array of integers on a background thread for testing.
+
+```js
+ hamsters.tools.randomArray(number, function(output) {
+  //do something with output
+ });
+```
+
 However the most powerful abstraction is the for loop abstraction, makes use of [Arguments](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments)
 
 ```js
