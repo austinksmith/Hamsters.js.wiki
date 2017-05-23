@@ -38,6 +38,6 @@ var options = {
   threads: 1 //Optional number of threads to execute across for parallel computing default of 1
 };
 hamsters.tools.loop(options, function(output) {
-  console.log(output);
+ //do something with output
 });
 ```
