@@ -2,9 +2,9 @@ Hamsters.js makes use of Web Workers to accomplish it's multi-threading function
 
 You cannot make use of `localStorage` or `sessionStorage` from within a thread, as this would expose the main thread to changes made within another thread. Additionally you cannot access the DOM (Domain Object Model) from within a thread for the same reasons as above, changes to the DOM cannot be made from anything other than the main thread.
 
-Data passed between the main page and workers is copied, not shared. Objects are serialized as they're handed to the worker, and subsequently, de-serialized on the other end. The page and worker do not share the same instance, so the end result is that a duplicate is created on each end. Most browsers implement this feature as (structured cloning)[https://developer.mozilla.org/en-US/docs/Web/Guide/API/DOM/The_structured_clone_algorithm].
+Data passed between the main page and workers is copied, not shared. Objects are serialized as they're handed to the worker, and subsequently, de-serialized on the other end. The page and worker do not share the same instance, so the end result is that a duplicate is created on each end. Most browsers implement this feature as [structured cloning](https://developer.mozilla.org/en-US/docs/Web/Guide/API/DOM/The_structured_clone_algorithm).
 
-The above means there are some limitations in what data can and cannot be passed to a thread, the following sourced from (structured cloning algorithm)[https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm] are known limitations though they may have a workaround at the cost of slower performance.
+The above means there are some limitations in what data can and cannot be passed to a thread, the following sourced from [structured cloning algorithm](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm) are known limitations though they may have a workaround at the cost of slower performance.
 
 * Error and Function objects cannot be duplicated by the structured clone algorithm; attempting to do so will throw a DATA_CLONE_ERR exception.
 * Attempting to clone DOM nodes will likewise throw a DATA_CLONE_ERR exception
