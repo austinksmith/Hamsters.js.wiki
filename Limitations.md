@@ -1,4 +1,4 @@
-Hamsters.js makes use of Web Workers to accomplish it's multi-threading functionality, due to the sandbox nature of Web Workers there are some limitations in how you can make use of them. Hamsters.js is continually working to minimize the limitations imposed on the libraries functionality however somethings cannot be bypassed.
+Hamsters.js makes use of Web Workers to accomplish it's multi-threading functionality, due to the sandbox nature of Web Workers there are some limitations in how you can make use of them. Hamsters.js is continually working to minimize the limitations imposed on the libraries functionality however some things cannot be bypassed.
 
 You cannot make use of `localStorage` or `sessionStorage` from within a thread, as this would expose the main thread to changes made within another thread. Additionally you cannot access the DOM (Domain Object Model) from within a thread for the same reasons as above, changes to the DOM cannot be made from anything other than the main thread.
 
