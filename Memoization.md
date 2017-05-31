@@ -12,7 +12,7 @@ hamsters.cache = true;
 **>= 4.1.0**
 ```js
 hamsters.init({
-  cache: false
+  cache: true
 });
 ```
 
