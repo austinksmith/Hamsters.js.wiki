@@ -6,14 +6,17 @@ The implementation on this has changed several times, in general between version
 In order to enable memoization mode you should set `hamsters.cache` to true, like below.
 
 **<= 4.0.0**
-```js
-hamsters.cache = true;
+
+```diff
++ hamsters.cache = true;
 ```
+
 **>= 4.1.0**
-```js
-hamsters.init({
-  cache: true
-});
+```diff
+- hamsters.cache = true;
++ hamsters.init({
++  cache: true
++ });
 ```
 
 In order to enable caching for individual functions you must have the optional caching parameter set to true.
