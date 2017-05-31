@@ -1,12 +1,10 @@
 Not every task can be easily parallelized and depending on the size of the task putting it onto its own thread may introduce its own performance drawbacks as any benefit may be outweighed by the overhead of the runtime itself. I highly recommend especially for a larger scale application that you spend some time learning about [Amdahls Law](http://en.wikipedia.org/wiki/Amdahl%27s_law)
 
-Alternatively if your problem size scales with the amount of threads you use, you can see some serious performance gains. This is known as Gustafson's Law you can read more about this at [Gustafson's Law](http://en.wikipedia.org/wiki/Gustafson%27s_law). Also be sure to check out this performance example demonstrating the performance boost additional threads can have. 
-
-[Perf Example](http://www.hamsters.io/performance)
+Alternatively if your problem size scales with the amount of threads you use, you can see some serious performance gains. This is known as Gustafson's Law you can read more about this at [Gustafson's Law](http://en.wikipedia.org/wiki/Gustafson%27s_law). Also be sure to check out this [performance example](http://www.hamsters.io/performance) demonstrating the performance boost additional threads can have.
 
 The library attempts to detect the number of available cores on a client machine and formulates a maximum concurrent thread count based on that value, if the library is unable to detect a valid core count it will fall back to a `maxThread` count of 4. 
 
-The library will automatically pool and manage execution across all available threads. With persistence mode disabled the library will create threads and scale based on demand and will destroy threads when they do not have pending work to complete. When making use of persistence mode explicit threads are reused keeping threads as active as possible, this is enabled by default as it provides a significant performance boost for real time applications.
+The library will automatically pool and manage execution across all available threads. With persistence mode disabled the library will create threads and scale based on demand destroying threads when they do not have pending work to complete. When making use of persistence mode explicit threads are reused keeping threads as active as possible, this is enabled by default as it provides a significant performance boost for real time applications.
 
 Threads are not the same as logical cores, assuming your machine has 4 logical cores you can ask the library to split a given task across exactly 4 threads, however there is no guarantee that a single thread will have access to it's own core for execution. The operating system manages thread allocation to individual cores, Hamsters.js simply manages splitting tasks across individual threads the library cannot control how the OS manages those threads once they are handed off for execution. 
 
