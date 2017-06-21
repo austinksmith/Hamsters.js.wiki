@@ -3,7 +3,7 @@
 The library includes a fully featured thread pool system allowing extremely flexible library operation regardless of logical cores available on a system. The thread pool is a first-in first-out system meaning if there are pending tasks waiting for an available thread to use the library will immediately make use of the first thread that returns an output. There are a few configuration options that you can control either on an individual function level or on a global level.
 
 
-# Global level maxThreads
+* ***Global level maxThreads***
 
 This optional configuration option is a global setting limiting the number of threads the library will make use of during operation, this setting is independent of the number of threads you define a specific function on. A global thread limit of `1` does not limit the number of threads a function can be invoked across so a function invoking `32` threads will still be split across `32` threads and pending work will be queued keeping the available global thread active until all `32` tasks have been completed. 
 
@@ -17,7 +17,7 @@ hamsters.init({
 });
 ```
 
-# Function level maxThreads
+* ***Function level maxThreads***
 
 Independent of the setting above you can also define the number of threads to split a given function across (assuming your input data can be broken into smaller chunks), this option again is not arbitrarily limited by the library and thread counts of up to `500` have been tested in the past though it's recommended to keep thread counts low since you are increasing overhead with every additional thread and will eventually encounter diminishing returns. 
 
