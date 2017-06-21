@@ -19,7 +19,9 @@ hamsters.init({
 
 # Function level maxThreads
 
-Independent of the setting above you can also define the number of threads to split a given function across (assuming your input data can be broken into smaller chunks), this option again is not arbitrarily limited by the library and thread counts of up to `500` have been tested in the past though it's recommended to keep thread counts low since you are increasing overhead with every additional thread and will eventually encounter diminishing returns.
+Independent of the setting above you can also define the number of threads to split a given function across (assuming your input data can be broken into smaller chunks), this option again is not arbitrarily limited by the library and thread counts of up to `500` have been tested in the past though it's recommended to keep thread counts low since you are increasing overhead with every additional thread and will eventually encounter diminishing returns. 
+
+Also if your input data cannot be split up into reasonably sized smaller chunks you will encounter errors, for example if you only have `100` integers to work with and you ask the library to split your task across `120` threads you've now made `20` threads with no data to work with since you only had the capacity for `100` threads all computing a single integer. 
 
 You can easily change this value by simply changing the integer following your `onSuccess` function.
 
