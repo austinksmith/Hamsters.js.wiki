@@ -1,13 +1,13 @@
 # Hamsters.js Thread Pool
 
-The library includes a fully featured thread pool system allowing extremely flexible library operation regardless of logical cores available on a system. The thread pool is a first-in first-out system meaning if there are pending tasks waiting for an available thread to use the library will immediately make use of the first thread that returns an output. There are a few configuration options that you can control either on an individual function level or within your `hamsters.init` call.
+The library includes a fully featured thread pool system allowing extremely flexible library operation regardless of logical cores available on a system. The thread pool is a first-in first-out system meaning if there are pending tasks waiting for an available thread to use the library will immediately make use of the first thread that returns an output. There are a few configuration options that you can control either on an individual function level or on a global level.
 
 
 # Global level maxThreads
 
 This optional configuration option is a global setting limiting the number of threads the library will make use of during operation, this setting is independent of the number of threads you define a specific function on. A global thread limit of `1` does not limit the number of threads a function can be invoked across so a function invoking `32` threads will still be split across `32` threads and pending work will be queued keeping the available global thread active until all `32` tasks have been completed. 
 
-By default this configuration option defaults to either the number of logical cores on a system or `4` if the library is unable to detect the number of logical cores available. Additionally this configuration option has no limit though it should be noted that some environments namely FireFox enforce a per origin thread limit of `20`.
+By default this configuration option defaults to either the number of logical cores on a system or `4` if the library is unable to detect the number of logical cores available. Additionally this configuration option has no limit though it should be noted that some environments namely FireFox enforce a per origin thread limit of `20` and you should probably leave this default or set it to a realistic amount as most likely your workloads are not going to require more than `4` threads.
 
 You can set this value by simply passing the option within your library init call.
 
