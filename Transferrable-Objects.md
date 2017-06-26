@@ -26,12 +26,12 @@ You may write a function to make use of these like so
 ```js
 function() {
   var params = {
-    array:[0,1,2,3,4,5,6,7,8,9]
+    array: new Float64Array([0,1,2,3,4,5,6,7,8,9])
   };
   var args = {
     threads: 2,
     aggregate: true,
-    dataType: 'Int32',
+    dataType: 'Float64',
   };
   hamsters.run(params, function() {
     var arr = params.array;
