@@ -1,5 +1,3 @@
-# Environment Support
-
 Hamsters.js attempts to be as isomorphic as possible meaning any logic written for the library will be a seamless transition for any and all platforms where JavaScript can be executed. This does not mean however that every device will have full support for all features of the library, many environments especially older versions of Internet Explorer do not have support for workers which presents some caveats.
 
 Environments that have full support for workers and transferable objects will see the greatest performance as operations can be sent to available threads with almost no overhead. Some environments support workers but do not support the zero-copy data communication with available threads, on those environments data will be copied to available threads instead. This means additional overhead though in practice the majority of tasks this will prove to be a very small impact on overall performance.
