@@ -23,7 +23,7 @@ Independent of the setting above you can also define the number of threads to sp
 
 Also if your input data cannot be split up into reasonably sized smaller chunks you will encounter errors, for example if you only have `100` integers to work with and you ask the library to split your task across `120` threads you've now made `20` threads with no data to work with since you only had the capacity for `100` threads all computing a single integer. 
 
-You can easily change this value by simply changing the integer following your `onSuccess` function.
+You can easily change this value by simply changing the integer following your `onSuccess` callback function.
 
 ```js
 //2 threads and let's aggregate thread results into a single output
